@@ -1,0 +1,6 @@
+{
+  "name": "SHE RISE AI",
+  "description": "Your Voice, Your Skills, Your Future — a bilingual Telugu, Tenglish, and English voice learning and opportunity guide for rural women in India.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

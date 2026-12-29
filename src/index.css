@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3F2EE;
+  --color-line: #E6E3DC;
+  --color-ink: #17191C;
+  --color-ink-muted: #525866;
+
+  --color-brand: #0B6B68;
+  --color-brand-hover: #085451;
+  --color-brand-soft: #EBF5F4;
+  --color-amber-safe: #B45309;
+  --color-amber-soft: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEE2E2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  /* Ensure Telugu script breathes comfortably with clear line height */
+  .lang-te {
+    font-family: var(--font-telugu);
+    line-height: 1.65;
+  }
+}
+
+/* Smooth voice pulse ring (compositor-only transform + opacity) */
+@keyframes voice-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-voice-ring {
+  animation: voice-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voice-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly on horizontal chip rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
